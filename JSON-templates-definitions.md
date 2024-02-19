@@ -6,7 +6,6 @@
   - [Pillars definition](#pillars-definition)
   - [Tiles definition](#tiles-definition)
   - [Rows definition](#rows-definition)
-- [Generic template](#generic-template)
 - [Object template](#object-template)
   - [Components/slots definition](#componentsslots-definition)
 - [Colors definition](#colors-definition)
@@ -135,38 +134,12 @@ string | name        | -
 string | locationY   | -
 string | orientation | -
 
-# Generic template
-```json
-{
-  "slug"        : "",
-  "description" : "",
-  "category"    : "generic",
-  "sizeWDHmm"   : [0,0,0],
-  "attributes"  : {
-    "type" : "box"
-  },
-  "colors"      : [],  
-  "clearance"   : [0, 0, 0, 0, 0, 0]
-}
-```
-Type                       | Attribute   | Comment
----------------------------|-------------|----------
-string                     | slug        | Name used for using the template, lowercase without spaces.
-string                     | description | Description of the OgreeObject.
-string                     | category    | "generic"
-float[3]                   | sizeWDHmm   | [width,depth,height] in cm.
-Dictrionary<string,string> | attributes  | Custom attributes used to define the object, in the `"key":"value"` format.  
-string                     | type        | Type of the generic object (type attribute).
-struct[]                   | colors      | Custom colors used only in the current json template. ([See below](#Colors-definition))
-string                     | shape       | Can be "cube", "sphere" or "cylinder".
-float[6]                   | clearance   | [front, rear, left, right, top, bottom] in mm.
-
 # Object template
 ```json
 {
   "slug"        : "",
   "description" : "",
-  "category"    : "rack|device",
+  "category"    : "rack|device|generic",
   "sizeWDHmm"   : [0,0,0],
   "fbxModel"    : "",
   "attributes"  : {
@@ -181,12 +154,12 @@ float[6]                   | clearance   | [front, rear, left, right, top, botto
 Type                       | Attribute   | Comment
 ---------------------------|-------------|----------
 string                     | slug        | Name used for using the template, lowercase without spaces.
-string                     | description | Description of the OgreeObject.
+string                     | description | *description1* of the OgreeObject.
 string                     | category    | "rack" or "device"
 float[3]                   | sizeWDHmm   | [width,depth,height] in mm.
 string                     | fbxModel    | Can be left blank. If completed, the client will download the 3D model with the TriLib plugin. The url has to be the direct link to a ".fbx" file.
 Dictrionary<string,string> | attributes  | Custom attributes used to define the object, in the `"key":"value"` format.  
-string                     | type        | **Not used for racks** Type of the device object (type attribute).
+string                     | type        | **Not used for racks** Type of the device/generic object (type attribute).
 struct[]                   | colors      | Custom colors used only in the current json template. ([See below](#Colors-definition))
 struct[]                   | components  | Sub-parts of the object, with OgreeObject properties. ([See below](#Componentsslots-definition))
 struct[]                   | slots       | Slots to place devices. ([See below](#Componentsslots-definition))
