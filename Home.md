@@ -1,6 +1,6 @@
 Welcome to the OGrEE-Core wiki!
 
-# What is OGrEE ?
+# What is OGrEE?
 OGrEE stands for Offline Graph End to End  
 Offline    : no connection with customer SI : only logs (securely) stored somewhere !  
 Graph      : try to link / draw component / informations and their relationships  
